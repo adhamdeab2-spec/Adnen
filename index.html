@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>يانصيب يومي - سحب عشوائي الساعة 12:00</title>
+  <meta name="description" content="موقع يانصيب يومي مع سحب عشوائي عند الساعة 12:00. أدخل عدة أرقام وشارك، العدّ التنازلي والنتائج تُعرض مباشرة." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+    :root{
+      --bg1:#0e0f1a;
+      --bg2:#15182a;
+      --grad1:#6a5cff;
+      --grad2:#22d3ee;
+      --grad3:#f472b6;
+      --text:#e9eef6;
+      --muted:#a9b2c7;
+      --card:#151829cc;
+      --card-strong:#1a1f36cc;
+      --border:#2a2f45;
+      --accent:#7c3aed;
+      --success:#10b981;
+      --danger:#ef4444;
+      --warn:#f59e0b;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --glass:backdrop-filter: saturate(160%) blur(10px);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Tajawal', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(124,58,237,.25), transparent 60%),
+        radial-gradient(1000px 500px at -10% 20%, rgba(34,211,238,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      background-attachment: fixed;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:24px}
+    header{
+      position:sticky;top:0;z-index:50;
+      background:linear-gradient(180deg, rgba(10,11,20,.9), rgba(10,11,20,.6));
+      border-bottom:1px solid var(--border);
+      --hdrH:72px;
+      backdrop-filter:saturate(160%) blur(10px);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;height:72px;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:40px;height:40px;border-radius:12px;
+      background: conic-gradient(from 120deg, var(--grad1), var(--grad2), var(--grad3), var(--grad1));
+      box-shadow:0 8px 24px rgba(124,58,237,.35), inset 0 0 20px rgba(255,255,255,.15);
+      position:relative;overflow:hidden;
+    }
+    .logo::after{
+      content:"";position:absolute;inset:0;
+      background: radial-gradient(120px 60px at 30% 20%, rgba(255,255,255,.35), transparent 40%);
+      mix-blend-mode:screen;
+    }
+    .brand h1{font-size:20px;margin:0;font-weight:800;letter-spacing:.3px}
+    .nav-links{display:flex;gap:18px}
+    .nav-links a{color:var(--muted);font-weight:500}
+    .nav-links a:hover{color:var(--text)}
+    .cta{
+      padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(90deg, rgba(124,58,237,.25), rgba(34,211,238,.18));
+      transition:.25s transform ease, .25s box-shadow ease;
+      box-shadow:0 6px 18px rgba(34,211,238,.18);
+    }
+    .cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(124,58,237,.25)}
+    main{padding-top:16px}
+    .hero{
+      display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+      position:relative;
+    }
+    .hero-title{font-size:36px;line-height:1.25;margin:0 0 10px;font-weight:800}
+    .hero-sub{color:var(--muted);margin:0 0 18px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .badge{
+      font-size:13px;color:#dbeafe;background:#1b2036;border:1px solid #334155;border-radius:999px;padding:6px 10px
+    }
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      border:none;cursor:pointer;color:white;font-weight:700;
+      padding:12px 18px;border-radius:14px;
+      background:linear-gradient(90deg, var(--grad1), var(--grad2));
+      box-shadow:0 10px 24px rgba(34,211,238,.24);
+      transition:transform .2s ease, box-shadow .2s ease, opacity .2s;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(124,58,237,.3)}
+    .btn.secondary{
+      background:linear-gradient(90deg, rgba(124,58,237,.15), rgba(34,211,238,.12));
+      color:#e6e6ff;border:1px solid rgba(255,255,255,.12)
+    }
+    .grid{
+      display:grid;grid-template-columns:2fr 1.2fr;gap:22px;margin-top:22px
+    }
+    .field{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+    label{color:#cdd5e1;font-weight:600}
+    input, textarea, select{
+      background:var(--card-strong);color:var(--text);
+      border:1px solid var(--border);border-radius:12px;padding:12px 14px;
+      outline:none;transition:border .15s ease, box-shadow .15s ease;
+    }
+    input:focus, textarea:focus, select:focus{
+      border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.25)
+    }
+    .hint{color:var(--muted);font-size:13px}
+    .inline{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center
+    }
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;background:#141a2e;border:1px solid #273154;color:#e2e8f0;
+      margin:4px 4px 0 0;font-weight:700
+    }
+    .chip .remove{
+      width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+      background:#2a355d;color:#e2e8f0;cursor:pointer;border:none
+    }
+    .muted{color:var(--muted)}
+    .divider{height:1px;background:var(--border);margin:16px 0}
+    .stat{
+      display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);
+      border:1px solid var(--border);border-radius:12px;padding:12px
+    }
+    .stat .icon{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:#1b2036;border:1px solid #334155}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+    .clock{
+      display:grid;place-items:center;position:relative;height:280px
+    }
+    .ring{
+      width:210px;height:210px
+    }
+    .countdown{
+      position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center
+    }
+    .time{
+      font-size:34px;font-weight:800;letter-spacing:1px
+    }
+    .subtitle{color:var(--muted);font-size:14px}
+    .status-tag{
+      display:inline-flex;gap:8px;align-items:center;border-radius:999px;padding:6px 10px;font-weight:700;font-size:13px;border:1px solid var(--border)
+    }
+    .tag-success{background:rgba(16,185,129,.12);color:#a7f3d0;border-color:rgba(16,185,129,.35)}
+    .tag-warn{background:rgba(245,158,11,.12);color:#fcd34d;border-color:rgba(245,158,11,.35)}
+    .tag-danger{background:rgba(239,68,68,.12);color:#fecaca;border-color:rgba(239,68,68,.35)}
+    .winner{
+      border-left:4px solid var(--success);padding-left:10px
+    }
+    .list{display:flex;flex-direction:column;gap:10px}
+    .list .item{
+      display:flex;align-items:center;justify-content:space-between;
+      background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px 14px
+    }
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+    .kpi{
+      background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px
+    }
+    .kpi .v{font-size:22px;font-weight:800}
+    footer{
+      margin-top:30px;padding:24px 0;color:#9aa4be;border-top:1px solid var(--border)
+    }
+    .how{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px
+    }
+    .how .step{
+      background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:14px
+    }
+    .faq .q{font-weight:700}
+    .faq .a{color:var(--muted)}
+    .pill{
+      padding:8px 12px;border-radius:999px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.35);color:#e9d5ff;font-weight:700
+    }
+    .ghost{
+      background:transparent;border:1px dashed #334155;color:#cbd5e1
+    }
+    .danger{background:linear-gradient(90deg, #ef4444, #f97316)}
+    .success{background:linear-gradient(90deg, #10b981, #22d3ee)}
+    .warn{background:linear-gradient(90deg, #f59e0b, #f43f5e)}
+    .hidden{display:none!important}
+
+    /* Confetti */
+    #confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .kpis{grid-template-columns:repeat(2,1fr)}
+      .how{grid-template-columns:1fr}
+      .stats-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 560px){
+      .hero-title{font-size:28px}
+      .time{font-size:28px}
+      .ring{width:180px;height:180px}
+      .clock{height:250px}
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" class="hidden"></canvas>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>يانصيب يومي</h1>
+      </div>
+      <nav class="nav-links">
+        <a href="#how">طريقة العمل</a>
+        <a href="#entry">المشاركة</a>
+        <a href="#draw">السحب</a>
+        <a href="#faq">الأسئلة</a>
+      </nav>
+      <button id="debugDraw" class="cta" title="سحب فوري للتجربة" aria-label="سحب فوري للتجربة" style="display:none">تجربة السحب الآن</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="card">
+        <div class="badges">
+          <span class="badge">سحب يومي 12:00</span>
+          <span class="badge">اختيار عشوائي</span>
+          <span class="badge">يمكنك إدخال عدة أرقام</span>
+        </div>
+        <h2 class="hero-title">ادخل أرقامك وشارك في السحب اليومي</h2>
+        <p class="hero-sub">السحب يتم تلقائياً عند الساعة 12:00 كل يوم. كل رقم تُدخله يزيد فرصتك بالفوز. لا حاجة للتسجيل.</p>
+        <div class="actions">
+          <a href="#entry" class="btn">سجّل أرقامك الآن</a>
+          <a href="#draw" class="btn secondary">تعرّف على النتائج</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="clock">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="grad">
+                <stop offset="0%" stop-color="#6a5cff"></stop>
+                <stop offset="50%" stop-color="#22d3ee"></stop>
+                <stop offset="100%" stop-color="#f472b6"></stop>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="44" stroke="#1f2542" stroke-width="10" fill="none"></circle>
+            <circle id="progressRing" cx="50" cy="50" r="44" stroke="url(#grad)" stroke-width="10" fill="none"
+              stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="0" transform="rotate(-90 50 50)"></circle>
+          </svg>
+          <div class="countdown">
+            <div id="statusTag" class="status-tag tag-warn" style="margin-bottom:8px">السحب قيد الانتظار</div>
+            <div class="time" id="countdown">--:--:--</div>
+            <div class="subtitle" id="nextDrawLabel">السحب القادم: اليوم 12:00</div>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="icon">🎟️</div>
+            <div>
+              <div class="muted">تذاكر مشاركتك</div>
+              <div id="myTicketsCount" style="font-weight:800;font-size:18px">0</div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="icon">🗓️</div>
+            <div>
+              <div class="muted">تاريخ السحب</div>
+              <div id="activeDate" style="font-weight:800;font-size:18px">-</div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="icon">✅</div>
+            <div>
+              <div class="muted">حالة اليوم</div>
+              <div id="todayState" style="font-weight:800;font-size:18px">لم يبدأ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="entry" class="grid">
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:22px">سجل أرقامك للسحب</h3>
+        <p class="muted" style="margin-top:-4px">يمكنك إدخال عدة أرقام من 0000 إلى 9999. كل رقم يمثل تذكرة.</p>
+        <div class="divider"></div>
+        <form id="entryForm" onsubmit="return false">
+          <div class="field">
+            <label for="name">الاسم (اختياري)</label>
+            <input id="name" name="name" placeholder="اكتب اسمك لعرضه عند الفوز" maxlength="40" autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label for="numbers">الأرقام</label>
+            <input id="numbers" name="numbers" placeholder="مثال: 7, 23, 0045, 9999" dir="ltr" inputmode="numeric" autocomplete="off">
+            <div class="hint">يمكن إدخال عدة أرقام مفصولة بفواصل أو مسافات. سيتم تنسيقها إلى 4 خانات تلقائياً.</div>
+          </div>
+
+          <div class="inline">
+            <button id="addBtn" class="btn" type="button">إضافة الأرقام</button>
+            <button id="clearBtn" class="btn ghost" type="button">مسح كل الأرقام</button>
+            <span id="limitNote" class="pill">الحد اليومي: <b id="limitLeft">50</b> تذكرة متبقية</span>
+          </div>
+        </form>
+
+        <div class="divider"></div>
+
+        <div>
+          <div class="inline" style="justify-content:space-between">
+            <h4 style="margin:0">أرقامك المشاركة (اليوم)</h4>
+            <span class="muted" id="ticketSummary">لا توجد تذاكر بعد</span>
+          </div>
+          <div id="chips" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <div class="card" id="draw" aria-live="polite">
+        <h3 style="margin:0 0 12px;font-size:22px">نتيجة آخر سحب</h3>
+        <div id="lastResultBox">
+          <div class="muted">لا توجد نتيجة بعد. انتظر حتى موعد السحب.</div>
+        </div>
+        <div class="divider"></div>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="muted">رقم الفوز</div>
+            <div class="v" id="winNumber">—</div>
+          </div>
+          <div class="kpi">
+            <div class="muted">الفائز</div>
+            <div class="v" id="winName">—</div>
+          </div>
+          <div class="kpi">
+            <div class="muted">عدد التذاكر</div>
+            <div class="v" id="totalTickets">0</div>
+          </div>
+          <div class="kpi">
+            <div class="muted">وقت السحب</div>
+            <div class="v" id="drawTime">—</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <details>
+          <summary class="muted" style="cursor:pointer">تفاصيل العشوائية</summary>
+          <div class="list" style="margin-top:10px">
+            <div class="item">
+              <div>طريقة الاختيار</div>
+              <div class="muted">window.crypto.getRandomValues لاختيار فهرس الفوز</div>
+            </div>
+            <div class="item">
+              <div>البذرة (Seed)</div>
+              <div id="seed" class="muted">—</div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="how" class="card" style="margin-top:22px">
+      <h3 style="margin:0 0 12px;font-size:22px">كيف يعمل النظام؟</h3>
+      <div class="how">
+        <div class="step">
+          <div class="inline" style="gap:8px"><span class="pill">١</span><b>أدخل أرقامك</b></div>
+          <p class="muted">اكتب اسمك (اختياري) ثم أضف عدة أرقام بين 0000 و 9999. كل رقم = تذكرة.</p>
+        </div>
+        <div class="step">
+          <div class="inline" style="gap:8px"><span class="pill">٢</span><b>انتظر 12:00</b></div>
+          <p class="muted">ترى عدّاً تنازلياً حيّاً حتى السحب اليومي عند الساعة 12:00 بالتوقيت المحلي لجهازك.</p>
+        </div>
+        <div class="step">
+          <div class="inline" style="gap:8px"><span class="pill">٣</span><b>سحب عشوائي</b></div>
+          <p class="muted">نختار تذكرة فائزة عشوائياً باستخدام crypto.getRandomValues. تُعرض النتيجة فوراً.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="card" style="margin-top:22px">
+      <h3 style="margin:0 0 12px;font-size:22px">الأسئلة الشائعة</h3>
+      <div class="list">
+        <div class="item">
+          <div class="q">هل يمكنني إدخال أكثر من رقم؟</div>
+          <div class="a">نعم، يمكنك إدخال حتى 50 رقماً لكل سحب من نفس الجهاز.</div>
+        </div>
+        <div class="item">
+          <div class="q">متى يتم السحب؟</div>
+          <div class="a">يتم يومياً عند الساعة 12:00 ظهراً وفق توقيت جهازك.</div>
+        </div>
+        <div class="item">
+          <div class="q">كيف يتم الاختيار العشوائي؟</div>
+          <div class="a">باستخدام واجهة المتصفح الآمنة window.crypto لاختيار فهرس فائز من بين جميع التذاكر.</div>
+        </div>
+        <div class="item">
+          <div class="q">هل تُحفظ بياناتي؟</div>
+          <div class="a">تُحفظ الأرقام والنتائج محلياً في متصفحك فقط (LocalStorage).</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="inline" style="justify-content:space-between;flex-wrap:wrap">
+        <div>© <span id="year"></span> يانصيب يومي. جميع الحقوق محفوظة.</div>
+        <div class="muted">تنبيه: هذا نموذج تجريبي يعمل بدون خادم.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Utilities for dates and storage
+    const LS_KEYS = {
+      TICKETS: 'lotto.tickets.v1',   // { [date]: [ {id, number, name, createdAt} ] }
+      RESULTS: 'lotto.results.v1',   // { [date]: { winningNumber, winnerName, totalTickets, drawnAt, seed } }
+      NAME: 'lotto.name.v1'
+    };
+    const MAX_PER_DAY = 50;
+    const NUMBER_MIN = 0, NUMBER_MAX = 9999;
+
+    const $ = sel => document.querySelector(sel);
+    const pad4 = n => String(n).padStart(4,'0');
+
+    function tzNow(){ return new Date(); }
+
+    function ymd(d){
+      const y = d.getFullYear();
+      const m = String(d.getMonth()+1).padStart(2,'0');
+      const day = String(d.getDate()).padStart(2,'0');
+      return `${y}-${m}-${day}`;
+    }
+    function setNoon(d){
+      const out = new Date(d);
+      out.setHours(12,0,0,0);
+      return out;
+    }
+    function addDays(d, n){
+      const out = new Date(d);
+      out.setDate(out.getDate()+n);
+      return out;
+    }
+    function nextDrawTime(now = tzNow()){
+      const todayNoon = setNoon(now);
+      return now < todayNoon ? todayNoon : setNoon(addDays(now,1));
+    }
+    function prevDrawTime(now = tzNow()){
+      const todayNoon = setNoon(now);
+      return now >= todayNoon ? todayNoon : setNoon(addDays(now,-1));
+    }
+
+    function load(name, fallback){
+      try{ const v = localStorage.getItem(name); return v ? JSON.parse(v) : fallback; }
+      catch(e){ return fallback; }
+    }
+    function save(name, value){
+      localStorage.setItem(name, JSON.stringify(value));
+    }
+
+    function formatTime(dt){
+      if(!dt) return '—';
+      const d = new Date(dt);
+      return d.toLocaleString('ar', { hour12:false, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+    }
+    function formatDate(d){
+      const date = (typeof d==='string' || typeof d==='number') ? new Date(d) : d;
+      const today = new Date();
+      const tYMD = ymd(today);
+      const dYMD = ymd(date);
+      if (dYMD === tYMD) return 'اليوم';
+      const tomorrow = ymd(addDays(today,1));
+      const yesterday = ymd(addDays(today,-1));
+      if (dYMD === tomorrow) return 'غداً';
+      if (dYMD === yesterday) return 'أمس';
+      return date.toLocaleDateString('ar', { weekday:'long', day:'2-digit', month:'2-digit' });
+    }
+
+    // Data stores
+    let tickets = load(LS_KEYS.TICKETS, {}); // map date -> array of entries
+    let results = load(LS_KEYS.RESULTS, {}); // map date -> result
+    let cachedName = localStorage.getItem(LS_KEYS.NAME) || '';
+
+    // Elements
+    const nameEl = $('#name');
+    const numbersEl = $('#numbers');
+    const chipsEl = $('#chips');
+    const ticketSummaryEl = $('#ticketSummary');
+    const limitLeftEl = $('#limitLeft');
+    const myTicketsCountEl = $('#myTicketsCount');
+    const activeDateEl = $('#activeDate');
+    const todayStateEl = $('#todayState');
+
+    const countdownEl = $('#countdown');
+    const nextDrawLabelEl = $('#nextDrawLabel');
+    const statusTagEl = $('#statusTag');
+    const progressRingEl = $('#progressRing');
+
+    const winNumberEl = $('#winNumber');
+    const winNameEl = $('#winName');
+    const totalTicketsEl = $('#totalTickets');
+    const drawTimeEl = $('#drawTime');
+    const seedEl = $('#seed');
+    const lastResultBox = $('#lastResultBox');
+    const debugBtn = $('#debugDraw');
+
+    let currentNextDraw = nextDrawTime();
+    let activeDate = ymd(currentNextDraw); // tickets added go to the next draw date
+    let locked = false; // locked if draw reached or result exists for activeDate
+
+    // Init name
+    nameEl.value = cachedName;
+    nameEl.addEventListener('input', () => {
+      cachedName = nameEl.value.trim();
+      localStorage.setItem(LS_KEYS.NAME, cachedName);
+    });
+
+    // Debug: show manual draw button with Shift+D
+    window.addEventListener('keydown', (e)=>{
+      if (e.shiftKey && e.key.toLowerCase() === 'd'){
+        debugBtn.style.display = 'inline-block';
+      }
+    });
+
+    function ensureDateStore(dateStr){
+      if (!tickets[dateStr]) tickets[dateStr] = [];
+    }
+    function getMyTickets(dateStr){
+      ensureDateStore(dateStr);
+      return tickets[dateStr];
+    }
+    function saveTickets(){
+      save(LS_KEYS.TICKETS, tickets);
+      refreshUI();
+    }
+
+    function parseNumbers(input){
+      if(!input) return [];
+      const items = input.split(/[\s,;]+/).map(s=>s.trim()).filter(Boolean);
+      const out = [];
+      for(const raw of items){
+        const clean = raw.replace(/[^\d]/g,'');
+        if (clean === '') continue;
+        const n = parseInt(clean, 10);
+        if (Number.isNaN(n)) continue;
+        if (n < NUMBER_MIN || n > NUMBER_MAX) continue;
+        out.push(pad4(n));
+      }
+      // Deduplicate within this batch
+      return Array.from(new Set(out));
+    }
+
+    function addNumbersToTickets(nums){
+      ensureDateStore(activeDate);
+      const arr = tickets[activeDate];
+      const left = MAX_PER_DAY - arr.length;
+      const toAdd = nums.slice(0, Math.max(0,left));
+      const entries = toAdd.map(num => ({
+        id: crypto.randomUUID(),
+        number: num,
+        name: (nameEl.value || '').trim(),
+        createdAt: Date.now()
+      }));
+      arr.push(...entries);
+      saveTickets();
+      return {added: entries.length, skipped: nums.length - entries.length};
+    }
+
+    function removeTicket(id){
+      ensureDateStore(activeDate);
+      tickets[activeDate] = tickets[activeDate].filter(x => x.id !== id);
+      saveTickets();
+    }
+
+    function clearMyTickets(){
+      ensureDateStore(activeDate);
+      tickets[activeDate] = [];
+      saveTickets();
+    }
+
+    function setStatusTag(state){
+      // state: waiting, locked, drawing, done
+      statusTagEl.className = 'status-tag ' + (
+        state === 'done' ? 'tag-success' :
+        state === 'drawing' ? 'tag-warn' :
+        state === 'locked' ? 'tag-danger' : 'tag-warn'
+      );
+      statusTagEl.textContent = (
+        state === 'done' ? 'تم السحب' :
+        state === 'drawing' ? 'جارٍ السحب...' :
+        state === 'locked' ? 'أُغلق الإدخال' : 'السحب قيد الانتظار'
+      );
+    }
+
+    function refreshUI(){
+      // Recompute activeDate based on nextDraw
+      currentNextDraw = nextDrawTime();
+      activeDate = ymd(currentNextDraw);
+      const myArr = getMyTickets(activeDate);
+      const left = Math.max(0, MAX_PER_DAY - myArr.length);
+
+      // Update counters
+      limitLeftEl.textContent = left.toString();
+      myTicketsCountEl.textContent = myArr.length.toString();
+      activeDateEl.textContent = `${formatDate(currentNextDraw)} (${currentNextDraw.toLocaleDateString('ar',{year:'numeric',month:'2-digit',day:'2-digit'})})`;
+
+      // Lock if the date result already exists
+      locked = Boolean(results[activeDate]);
+      numbersEl.disabled = locked;
+      $('#addBtn').disabled = locked;
+      $('#clearBtn').disabled = locked;
+
+      // Chips
+      chipsEl.innerHTML = '';
+      if (myArr.length === 0){
+        ticketSummaryEl.textContent = 'لا توجد تذاكر بعد';
+      } else {
+        ticketSummaryEl.textContent = `${myArr.length} تذكرة`;
+        const frag = document.createDocumentFragment();
+        myArr.forEach(t => {
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          chip.innerHTML = `<span dir="ltr">${t.number}</span>` + (t.name ? ` <span class="muted">• ${escapeHTML(t.name)}</span>` : '');
+          const btn = document.createElement('button');
+          btn.className = 'remove';
+          btn.title = 'حذف';
+          btn.innerHTML = '×';
+          btn.addEventListener('click', ()=> removeTicket(t.id));
+          chip.appendChild(btn);
+          frag.appendChild(chip);
+        });
+        chipsEl.appendChild(frag);
+      }
+
+      // Today state (relative to now)
+      const now = tzNow();
+      const todayNoon = setNoon(now);
+      const hasResultToday = Boolean(results[ymd(todayNoon)]);
+      if (now < todayNoon){
+        todayStateEl.textContent = 'قبل السحب';
+      } else {
+        todayStateEl.textContent = hasResultToday ? 'تم السحب' : 'بانتظار النتيجة';
+      }
+
+      // Last result card
+      const lastKey = findLastResultKey();
+      if (lastKey){
+        const r = results[lastKey];
+        lastResultBox.innerHTML = `
+          <div class="winner">
+            <div style="font-weight:800">نتيجة سحب ${lastKey}</div>
+            <div class="muted">فاز الرقم <b dir="ltr">${r.winningNumber}</b> ${
+              r.winnerName ? `— ${escapeHTML(r.winnerName)}` : ''
+            } (عدد التذاكر: ${r.totalTickets})</div>
+          </div>
+        `;
+        winNumberEl.textContent = r.winningNumber || '—';
+        winNameEl.textContent = r.winnerName || '—';
+        totalTicketsEl.textContent = (r.totalTickets ?? 0).toString();
+        drawTimeEl.textContent = formatTime(r.drawnAt);
+        seedEl.textContent = r.seed || '—';
+      } else {
+        lastResultBox.innerHTML = `<div class="muted">لا توجد نتيجة بعد. انتظر حتى موعد السحب.</div>`;
+        winNumberEl.textContent = '—';
+        winNameEl.textContent = '—';
+        totalTicketsEl.textContent = '0';
+        drawTimeEl.textContent = '—';
+        seedEl.textContent = '—';
+      }
+
+      // If locked for activeDate, update tag
+      if (locked) setStatusTag('done');
+    }
+
+    function findLastResultKey(){
+      const keys = Object.keys(results).sort(); // YYYY-MM-DD asc
+      return keys.length ? keys[keys.length-1] : null;
+    }
+
+    function escapeHTML(s){
+      return s.replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    }
+
+    // Countdown
+    const CIRC = 2 * Math.PI * 44; // dasharray
+    function tick(){
+      const now = tzNow();
+      const next = nextDrawTime(now);
+      const prev = prevDrawTime(now);
+      const total = next - prev;
+      const remain = Math.max(0, next - now);
+      const progress = Math.min(1, Math.max(0, (now - prev) / total));
+      const offset = CIRC * (1 - progress);
+      progressRingEl.style.strokeDasharray = CIRC.toString();
+      progressRingEl.style.strokeDashoffset = offset.toFixed(2);
+
+      countdownEl.textContent = fmtDuration(remain);
+      nextDrawLabelEl.textContent = `السحب القادم: ${formatDate(next)} ${next.toLocaleTimeString('ar', {hour12:false, hour:'2-digit', minute:'2-digit'})}`;
+
+      // lock adding shortly before draw? we rely on exact time
+      if (remain <= 0){
+        // If result for prev/this draw not exists, run draw
+        const key = ymd(next); // because activeDate is next's date
+        if (!results[key]){
+          setStatusTag('drawing');
+          runDrawForDate(key);
+        }
+      } else {
+        if (!results[ymd(next)]) setStatusTag('waiting');
+      }
+    }
+
+    function fmtDuration(ms){
+      const total = Math.floor(ms/1000);
+      const h = String(Math.floor(total / 3600)).padStart(2,'0');
+      const m = String(Math.floor((total % 3600) / 60)).padStart(2,'0');
+      const s = String(total % 60).padStart(2,'0');
+      return `${h}:${m}:${s}`;
+    }
+
+    // Drawing logic
+    function runDrawForDate(dateKey){
+      ensureDateStore(dateKey);
+      const pool = tickets[dateKey] || [];
+      const total = pool.length;
+
+      // Build seed
+      const seedArr = new Uint32Array(4);
+      crypto.getRandomValues(seedArr);
+      const seedHex = Array.from(seedArr).map(n=>n.toString(16).padStart(8,'0')).join('');
+
+      let winner = null;
+      let winningNumber = null;
+
+      if (total > 0){
+        const idx = randomIntSecure(total);
+        winner = pool[idx];
+        winningNumber = winner.number;
+      } else {
+        // No entries: draw a public number anyway
+        winningNumber = pad4(randomIntSecure(NUMBER_MAX + 1));
+      }
+
+      const result = {
+        winningNumber,
+        winnerName: winner?.name || '',
+        totalTickets: total,
+        drawnAt: Date.now(),
+        seed: seedHex
+      };
+      results[dateKey] = result;
+      save(LS_KEYS.RESULTS, results);
+
+      // Lock inputs if drawing today
+      if (dateKey === activeDate){
+        locked = true;
+        numbersEl.disabled = true;
+        $('#addBtn').disabled = true;
+        $('#clearBtn').disabled = true;
+      }
+
+      refreshUI();
+      celebrate();
+    }
+
+    function randomIntSecure(maxExclusive){
+      // Return integer in [0, maxExclusive)
+      if (maxExclusive <= 0) return 0;
+      // Use rejection sampling to avoid modulo bias
+      const maxUint32 = 0xFFFFFFFF;
+      const limit = Math.floor((maxUint32 + 1) / maxExclusive) * maxExclusive - 1;
+      const arr = new Uint32Array(1);
+      let x;
+      do { crypto.getRandomValues(arr); x = arr[0]; } while (x > limit);
+      return x % maxExclusive;
+    }
+
+    // Confetti celebration
+    let confettiTimer = null;
+    function celebrate(){
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      const DPR = Math.min(2, window.devicePixelRatio || 1);
+      function resize(){
+        canvas.width = Math.floor(innerWidth * DPR);
+        canvas.height = Math.floor(innerHeight * DPR);
+        canvas.style.width = innerWidth + 'px';
+        canvas.style.height = innerHeight + 'px';
+        ctx.scale(DPR, DPR);
+      }
+      resize();
+      window.addEventListener('resize', resize, {once:true});
+      const colors = ['#22d3ee','#6a5cff','#f472b6','#10b981','#f59e0b','#ef4444'];
+      const pieces = Array.from({length: 160}, (_,i)=>({
+        x: Math.random()*innerWidth,
+        y: -20 - Math.random()*innerHeight/2,
+        w: 6 + Math.random()*8,
+        h: 10 + Math.random()*14,
+        r: Math.random()*Math.PI,
+        v: 2 + Math.random()*3,
+        vr: -0.1 + Math.random()*0.2,
+        c: colors[i%colors.length]
+      }));
+      canvas.classList.remove('hidden');
+      const t0 = performance.now();
+      function step(t){
+        ctx.clearRect(0,0,innerWidth,innerHeight);
+        pieces.forEach(p=>{
+          p.y += p.v;
+          p.x += Math.sin(p.y/20)*0.6;
+          p.r += p.vr;
+          if (p.y > innerHeight+40){ p.y = -20; p.x = Math.random()*innerWidth; }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.r);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+          ctx.restore();
+        });
+        if (t - t0 < 5000){
+          confettiTimer = requestAnimationFrame(step);
+        } else {
+          canvas.classList.add('hidden');
+          ctx.clearRect(0,0,innerWidth,innerHeight);
+          cancelAnimationFrame(confettiTimer);
+        }
+      }
+      confettiTimer = requestAnimationFrame(step);
+    }
+
+    // Event bindings
+    $('#addBtn').addEventListener('click', ()=>{
+      if (locked){ return; }
+      const parsed = parseNumbers(numbersEl.value);
+      if (parsed.length === 0){
+        flash(numbersEl);
+        return;
+      }
+      const {added, skipped} = addNumbersToTickets(parsed);
+      numbersEl.value = '';
+      toast(added > 0 ? `تمت إضافة ${added} ${added===1?'تذكرة':'تذاكر'}` : 'لم يتم إضافة أي تذكرة');
+      if (skipped > 0) toast(`تم تجاوز ${skipped} بسبب بلوغ الحد`, 'warn');
+    });
+
+    $('#clearBtn').addEventListener('click', ()=>{
+      if (!confirm('هل أنت متأكد من مسح كل الأرقام لهذا السحب؟')) return;
+      clearMyTickets();
+      toast('تم المسح', 'danger');
+    });
+
+    debugBtn.addEventListener('click', ()=>{
+      const key = ymd(nextDrawTime());
+      if (results[key]){
+        alert('تم إجراء سحب هذا اليوم بالفعل.');
+        return;
+      }
+      runDrawForDate(key);
+      toast('تم السحب التجريبي', 'success');
+    });
+
+    function flash(el){
+      el.style.boxShadow = '0 0 0 3px rgba(239,68,68,.35)';
+      setTimeout(()=> el.style.boxShadow='none', 800);
+    }
+
+    function toast(msg, type='success'){
+      const div = document.createElement('div');
+      div.textContent = msg;
+      div.style.position='fixed';
+      div.style.zIndex='80';
+      div.style.left='50%';
+      div.style.transform='translateX(-50%)';
+      div.style.bottom='24px';
+      div.style.color='#fff';
+      div.style.fontWeight='800';
+      div.style.padding='12px 16px';
+      div.style.borderRadius='12px';
+      div.style.boxShadow='0 10px 24px rgba(0,0,0,.3)';
+      div.style.border='1px solid rgba(255,255,255,.15)';
+      if (type==='danger') div.style.background='linear-gradient(90deg, #ef4444, #f97316)';
+      else if (type==='warn') div.style.background='linear-gradient(90deg, #f59e0b, #f43f5e)';
+      else div.style.background='linear-gradient(90deg, #10b981, #22d3ee)';
+      document.body.appendChild(div);
+      setTimeout(()=>{ div.style.opacity='0'; div.style.transition='opacity .4s'; }, 1800);
+      setTimeout(()=> div.remove(), 2300);
+    }
+
+    // On load: if past today's noon and no result exists for today, auto-draw for today
+    (function bootstrap(){
+      // Footer year
+      $('#year').textContent = new Date().getFullYear();
+
+      // If last draw time passed and no result for that date, run it
+      const now = tzNow();
+      const lastKey = ymd(prevDrawTime(now));
+      if (!results[lastKey] && now >= setNoon(now)){
+        runDrawForDate(lastKey);
+      }
+
+      refreshUI();
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* ================= FIREBASE ================= */
+
+const firebaseConfig = {
+  apiKey: "PUT_KEY",
+  authDomain: "PUT_DOMAIN",
+  projectId: "PUT_ID",
+  storageBucket: "PUT_BUCKET",
+  messagingSenderId: "PUT_SENDER",
+  appId: "PUT_APP"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* ================= SETTINGS ================= */
+
+const MAX_PER_DAY = 50;
+
+/* ================= HELPERS ================= */
+
+const $ = sel => document.querySelector(sel);
+
+const ymd = (d) => {
+  const x = new Date(d);
+  return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+};
+
+const pad4 = n => String(n).padStart(4,'0');
+
+/* ================= FIREBASE DATA ================= */
+
+async function loadTickets(dateKey){
+  const ref = doc(db, "tickets", dateKey);
+  const snap = await getDoc(ref);
+  return snap.exists() ? snap.data().list : [];
+}
+
+async function saveTickets(dateKey, list){
+  await setDoc(doc(db, "tickets", dateKey), { list });
+}
+
+async function loadResult(dateKey){
+  const snap = await getDoc(doc(db, "results", dateKey));
+  return snap.exists() ? snap.data() : null;
+}
+
+async function saveResult(dateKey, data){
+  await setDoc(doc(db, "results", dateKey), data);
+}
+
+/* ================= CORE ================= */
+
+let activeDate = ymd(new Date(Date.now() + 1000 * 60 * 60 * 12)); // اليوم القادم
+
+function parseNumbers(input){
+  return input
+    .split(/[\s,;]+/)
+    .map(x => x.replace(/\D/g,''))
+    .filter(Boolean)
+    .map(n => pad4(parseInt(n)))
+    .filter(Boolean);
+}
+
+/* ================= ADD TICKETS ================= */
+
+async function addTickets(){
+  const input = document.querySelector("#numbers").value;
+  const name = document.querySelector("#name").value || "";
+
+  let numbers = parseNumbers(input);
+  if (!numbers.length) return alert("اكتب أرقام صحيحة");
+
+  let list = await loadTickets(activeDate);
+
+  const left = MAX_PER_DAY - list.length;
+  numbers = numbers.slice(0, left);
+
+  const newEntries = numbers.map(n => ({
+    id: crypto.randomUUID(),
+    number: n,
+    name,
+    createdAt: Date.now()
+  }));
+
+  list = [...list, ...newEntries];
+
+  await saveTickets(activeDate, list);
+
+  alert("تمت إضافة التذاكر");
+  location.reload();
+}
+
+/* ================= DRAW ================= */
+
+async function runDraw(){
+  const list = await loadTickets(activeDate);
+
+  let winner = null;
+  let winningNumber = "0000";
+
+  if (list.length > 0){
+    const idx = Math.floor(Math.random() * list.length);
+    winner = list[idx];
+    winningNumber = winner.number;
+  }
+
+  const result = {
+    winningNumber,
+    winnerName: winner?.name || "",
+    totalTickets: list.length,
+    drawnAt: Date.now()
+  };
+
+  await saveResult(activeDate, result);
+
+  alert("تم السحب!");
+  location.reload();
+}
+
+/* ================= LOAD RESULT ================= */
+
+async function loadUI(){
+  const result = await loadResult(activeDate);
+
+  if (result){
+    document.querySelector("#winNumber").textContent = result.winningNumber;
+    document.querySelector("#winName").textContent = result.winnerName || "—";
+    document.querySelector("#totalTickets").textContent = result.totalTickets;
+  }
+}
+
+/* ================= EVENTS ================= */
+
+document.addEventListener("DOMContentLoaded", async () => {
+  document.querySelector("#addBtn").addEventListener("click", addTickets);
+  document.querySelector("#debugDraw").addEventListener("click", runDraw);
+
+  await loadUI();
+});
+</<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* ================= FIREBASE ================= */
+
+const firebaseConfig = {
+  apiKey: "PUT_KEY",
+  authDomain: "PUT_DOMAIN",
+  projectId: "PUT_ID",
+  storageBucket: "PUT_BUCKET",
+  messagingSenderId: "PUT_SENDER",
+  appId: "PUT_APP"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* ================= SETTINGS ================= */
+
+const MAX_PER_DAY = 50;
+
+/* ================= HELPERS ================= */
+
+const $ = sel => document.querySelector(sel);
+
+const ymd = (d) => {
+  const x = new Date(d);
+  return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+};
+
+const pad4 = n => String(n).padStart(4,'0');
+
+/* ================= FIREBASE DATA ================= */
+
+async function loadTickets(dateKey){
+  const ref = doc(db, "tickets", dateKey);
+  const snap = await getDoc(ref);
+  return snap.exists() ? snap.data().list : [];
+}
+
+async function saveTickets(dateKey, list){
+  await setDoc(doc(db, "tickets", dateKey), { list });
+}
+
+async function loadResult(dateKey){
+  const snap = await getDoc(doc(db, "results", dateKey));
+  return snap.exists() ? snap.data() : null;
+}
+
+async function saveResult(dateKey, data){
+  await setDoc(doc(db, "results", dateKey), data);
+}
+
+/* ================= CORE ================= */
+
+let activeDate = ymd(new Date(Date.now() + 1000 * 60 * 60 * 12)); // اليوم القادم
+
+function parseNumbers(input){
+  return input
+    .split(/[\s,;]+/)
+    .map(x => x.replace(/\D/g,''))
+    .filter(Boolean)
+    .map(n => pad4(parseInt(n)))
+    .filter(Boolean);
+}
+
+/* ================= ADD TICKETS ================= */
+
+async function addTickets(){
+  const input = document.querySelector("#numbers").value;
+  const name = document.querySelector("#name").value || "";
+
+  let numbers = parseNumbers(input);
+  if (!numbers.length) return alert("اكتب أرقام صحيحة");
+
+  let list = await loadTickets(activeDate);
+
+  const left = MAX_PER_DAY - list.length;
+  numbers = numbers.slice(0, left);
+
+  const newEntries = numbers.map(n => ({
+    id: crypto.randomUUID(),
+    number: n,
+    name,
+    createdAt: Date.now()
+  }));
+
+  list = [...list, ...newEntries];
+
+  await saveTickets(activeDate, list);
+
+  alert("تمت إضافة التذاكر");
+  location.reload();
+}
+
+/* ================= DRAW ================= */
+
+async function runDraw(){
+  const list = await loadTickets(activeDate);
+
+  let winner = null;
+  let winningNumber = "0000";
+
+  if (list.length > 0){
+    const idx = Math.floor(Math.random() * list.length);
+    winner = list[idx];
+    winningNumber = winner.number;
+  }
+
+  const result = {
+    winningNumber,
+    winnerName: winner?.name || "",
+    totalTickets: list.length,
+    drawnAt: Date.now()
+  };
+
+  await saveResult(activeDate, result);
+
+  alert("تم السحب!");
+  location.reload();
+}
+
+/* ================= LOAD RESULT ================= */
+
+async function loadUI(){
+  const result = await loadResult(activeDate);
+
+  if (result){
+    document.querySelector("#winNumber").textContent = result.winningNumber;
+    document.querySelector("#winName").textContent = result.winnerName || "—";
+    document.querySelector("#totalTickets").textContent = result.totalTickets;
+  }
+}
+
+/* ================= EVENTS ================= */
+
+document.addEventListener("DOMContentLoaded", async () => {
+  document.querySelector("#addBtn").addEventListener("click", addTickets);
+  document.querySelector("#debugDraw").addEventListener("click", runDraw);
+
+  await loadUI();
+});
+</script>>>
+<script>
+/* ================== إعدادات بسيطة ================== */
+
+let tickets = [];
+let winner = null;
+
+/* ================== إضافة أرقام ================== */
+
+function addNumbers() {
+  const input = document.getElementById("numbers").value;
+  const name = document.getElementById("name").value || "بدون اسم";
+
+  if (!input) {
+    alert("اكتب أرقام أولاً");
+    return;
+  }
+
+  const numbers = input
+    .split(/[\s,;]+/)
+    .map(n => n.replace(/\D/g, ""))
+    .filter(n => n !== "");
+
+  for (let n of numbers) {
+    tickets.push({
+      number: n.padStart(4, "0"),
+      name: name
+    });
+  }
+
+  document.getElementById("numbers").value = "";
+  alert("تم إضافة التذاكر: " + numbers.length);
+  updateUI();
+}
+
+/* ================== السحب ================== */
+
+function drawWinner() {
+  if (tickets.length === 0) {
+    alert("لا يوجد تذاكر");
+    return;
+  }
+
+  const index = Math.floor(Math.random() * tickets.length);
+  winner = tickets[index];
+
+  alert("🎉 الرقم الفائز: " + winner.number);
+  updateUI();
+}
+
+/* ================== تحديث الواجهة ================== */
+
+function updateUI() {
+  document.getElementById("totalTickets").textContent = tickets.length;
+
+  if (winner) {
+    document.getElementById("winNumber").textContent = winner.number;
+    document.getElementById("winName").textContent = winner.name;
+  }
+}
+
+/* ================== ربط الأزرار ================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("addBtn").addEventListener("click", addNumbers);
+  document.getElementById("debugDraw").addEventListener("click", drawWinner);
+});
+</script>
+</body>
+</html>
